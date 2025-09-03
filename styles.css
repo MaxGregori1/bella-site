@@ -1,0 +1,30 @@
+:root{
+  --pink:#fc8eac;
+  --text:#111827;
+  --bg:#ffffff;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji",sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+}
+.header{position:fixed;top:0;right:0;padding:16px 20px}
+.nav{display:flex;gap:18px}
+.nav a{
+  color:#ffffff;text-decoration:none;font-weight:600;padding:6px 10px;border-radius:10px;
+  background:rgba(0,0,0,0.15);backdrop-filter:blur(3px)
+}
+.nav a:hover{opacity:.9}
+.fullscreen{height:100vh;display:grid;place-items:center;background:var(--pink)}
+h1.hero{color:#fff;font-size:clamp(40px,8vw,120px);letter-spacing:1px;margin:0}
+
+/* inner pages */
+.container{max-width:860px;margin:96px auto 80px;padding:0 20px 60px}
+.site-nav{position:fixed;top:14px;right:20px}
+.site-nav a{color:var(--text);text-decoration:none;margin-left:16px;font-weight:600}
+.site-nav a:hover{text-decoration:underline}
+h1.page-title{margin-top:12px;font-size:clamp(28px,5vw,44px)}
+footer{text-align:center;color:#6b7280;font-size:14px;padding:30px 0 20px}
