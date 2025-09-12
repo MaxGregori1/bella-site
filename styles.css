@@ -1,156 +1,129 @@
-/* ---------- CSS Reset (lightweight) ---------- */
-* { box-sizing: border-box; }
-html, body { margin: 0; padding: 0; }
-img, video { max-width: 100%; height: auto; display: block; }
-
-/* ---------- Design tokens ---------- */
+/* --------- Basics (no dark mode) --------- */
 :root{
-  --bg: #0b0b0c;
-  --text: #e8e8ea;
-  --muted: #b7b7bd;
-  --card: rgba(255,255,255,0.06);
-  --card-border: rgba(255,255,255,0.12);
-  --glass: rgba(20,20,22,0.6);
-  --accent: #a78bfa;          /* lavender */
-  --accent-2: #22d3ee;        /* cyan */
-  --radius: 16px;
-  --shadow: 0 10px 30px rgba(0,0,0,0.25);
-  --maxw: 1000px;
-  --space: clamp(16px, 2vw, 24px);
-  --space-lg: clamp(24px, 3vw, 40px);
-  --space-xl: clamp(40px, 6vw, 72px);
-  --nav-h: 64px;
-  --focus: 0 0 0 3px rgba(167,139,250,0.45);
+  --pink: #ff4da6;  /* Brand pink: used for backgrounds, borders, buttons (not text) */
+  --bg: #ffffff;
+  --text: #111111;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --radius: 14px;
 }
 
-@media (prefers-color-scheme: light){
-  :root{
-    --bg: #f8fafc;
-    --text: #0e0f12;
-    --muted: #4b5563;
-    --card: rgba(255,255,255,0.7);
-    --card-border: rgba(17,24,39,0.08);
-    --glass: rgba(255,255,255,0.6);
-    --shadow: 0 10px 30px rgba(0,0,0,0.08);
-  }
-}
-
-/* ---------- Base ---------- */
+*{ box-sizing: border-box; }
+html, body{ margin:0; padding:0; }
 body{
-  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial;
   color: var(--text);
-  background: radial-gradient(1200px 600px at 10% -10%, rgba(167,139,250,0.25), transparent 60%),
-              radial-gradient(1000px 600px at 110% 10%, rgba(34,211,238,0.18), transparent 60%),
-              var(--bg);
+  background: var(--bg);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
 }
 
-a{ color: var(--accent); text-decoration: none; }
-a:hover{ text-decoration: underline; }
-
-.container{
-  width: min(100%, var(--maxw));
-  margin: 0 auto;
-  padding: 0 var(--space);
+/* --------- Home (pink background + centered “Bella”) --------- */
+body.home{ background: var(--pink); }
+.home-hero{
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 0 16px;
+}
+.home-title{
+  margin: 0;
+  font-size: clamp(48px, 12vw, 120px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #ffffff;          /* text is white on pink, not pink */
+  text-align: center;
 }
 
-/* ---------- Glassy, sticky nav ---------- */
-.nav{
-  position: sticky; top: 0; z-index: 1000;
-  backdrop-filter: saturate(120%) blur(10px);
-  background: var(--glass);
-  border-bottom: 1px solid var(--card-border);
+/* --------- Simple page layout --------- */
+.page{
+  max-width: 820px;
+  margin: 40px auto;
+  padding: 0 20px 32px 20px;
 }
-.nav-inner{
-  height: var(--nav-h);
-  display:flex; align-items:center; justify-content:space-between;
+.page-header{
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
 }
 .brand{
-  display:flex; align-items:center; gap:10px;
-  font-weight: 700; letter-spacing: 0.2px;
-}
-.brand .dot{
-  width:10px; height:10px; border-radius:50%;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  box-shadow: 0 0 0 3px rgba(167,139,250,0.35);
-}
-.menu{
-  display:flex; align-items:center; gap: 12px; flex-wrap: wrap;
-}
-.menu a{
-  display:inline-flex; align-items:center; gap:8px;
-  padding:10px 14px; border-radius: 999px;
-  background: transparent; border: 1px solid transparent;
-  transition: all .2s ease;
-  color: var(--text); text-decoration: none;
-}
-.menu a:hover{
-  background: var(--card);
-  border-color: var(--card-border);
+  font-weight: 800;
   text-decoration: none;
+  color: var(--text);      /* brand link is not pink */
 }
-.menu a.active{
-  background: linear-gradient(135deg, rgba(167,139,250,0.18), rgba(34,211,238,0.14));
-  border-color: var(--card-border);
-}
-
-/* ---------- Section cards ---------- */
-.section{ padding: var(--space-xl) 0; }
-.card{
-  background: var(--card);
-  border: 1px solid var(--card-border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: var(--space-lg);
-}
-.card + .card{ margin-top: var(--space-lg); }
-
-.section .heading{
+.page-title{
+  margin: 0;
   font-size: clamp(24px, 4vw, 36px);
-  line-height: 1.2;
-  margin: 0 0 var(--space);
+  letter-spacing: -0.01em;
 }
-.lead{ color: var(--muted); font-size: 1.05rem; }
 
-/* ---------- Forms ---------- */
-.form{
-  display:grid; gap: 14px;
+/* --------- Card --------- */
+.card{
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.04);
 }
-.input, .textarea, .select{
+
+/* --------- Forms --------- */
+.form{ display: grid; gap: 14px; margin-top: 10px; }
+.field{ display: grid; gap: 6px; }
+label{ font-weight: 600; }
+.input, .textarea{
   width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 10px;
   padding: 12px 14px;
-  border-radius: 12px;
-  border: 1px solid var(--card-border);
-  background: rgba(255,255,255,0.04);
+  font: inherit;
   color: var(--text);
+  background: #fff;
 }
-.textarea{ min-height: 120px; resize: vertical; }
-.input:focus, .textarea:focus, .select:focus{ outline: none; box-shadow: var(--focus); }
-
+.input:focus, .textarea:focus{
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255,77,166,0.25); /* pink focus ring */
+  border-color: var(--pink);
+}
 .btn{
-  display:inline-flex; align-items:center; justify-content:center; gap:10px;
-  padding: 12px 16px;
+  border: 0;
   border-radius: 999px;
-  border: 1px solid var(--card-border);
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  color: #041014; font-weight: 700;
-  cursor: pointer; transition: transform .08s ease;
+  padding: 12px 18px;
+  font-weight: 700;
+  background: var(--pink); /* button uses pink background */
+  color: #fff;             /* text is white, not pink */
+  cursor: pointer;
 }
 .btn:active{ transform: translateY(1px); }
 
-/* ---------- Footer ---------- */
-.footer{
-  padding: var(--space-lg) 0 var(--space-xl);
-  color: var(--muted);
-  text-align:center;
+/* --------- Footer nav --------- */
+.page-footer{
+  margin-top: 18px;
+  display: flex;
+  justify-content: center;
+}
+.footer-nav{
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+}
+.footer-nav a{
+  color: var(--text);      /* links are not pink */
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-/* ---------- Utilities ---------- */
-.stack-sm > * + * { margin-top: 8px; }
-.stack > * + * { margin-top: 12px; }
-.stack-lg > * + * { margin-top: 20px; }
-.center { text-align:center; }
-.mt-xl{ margin-top: var(--space-xl); }
-.hidden{ display:none; }
+/* --------- Typography helpers --------- */
+.prose h2, .prose h3{ margin-top: 20px; margin-bottom: 10px; }
+.prose p{ margin: 10px 0; }
+.prose ul{ margin: 10px 0 10px 22px; }
+.muted{ color: var(--muted); }
+.small{ font-size: 0.9rem; }
+
+/* --------- Responsive tweaks --------- */
+@media (max-width: 480px){
+  .page{ margin: 24px auto; padding-bottom: 24px; }
+  .card{ padding: 16px; }
+}
