@@ -1,6 +1,6 @@
 /* --------- Base (no dark mode) --------- */
 :root{
-  --pink: #fc8eac;     /* brand pink for backgrounds/elements (not text) */
+  --pink: #fc8eac;   /* brand pink for elements/backgrounds (not text) */
   --bg: #ffffff;
   --text: #111111;
   --muted: #6b7280;
@@ -24,12 +24,12 @@ body{
   position: fixed;
   top: 0; left: 0; right: 0;
   padding: 14px 16px;
-  background: transparent;         /* over hero on home */
-  display: block;
+  background: transparent;        /* over pink hero on home */
   z-index: 10;
 }
 .site-header--light{
-  position: sticky;                /* on content pages */
+  position: sticky;
+  top: 0;
   background: #fff;
   border-bottom: 2px solid var(--pink);
 }
@@ -41,12 +41,8 @@ body{
   justify-content: space-between;
   gap: 16px;
 }
-.brand{
-  font-weight: 800;
-  text-decoration: none;
-  color: var(--text);              /* never pink text */
-  font-size: 1.1rem;
-}
+.nav-right{ justify-content: flex-end; } /* when there’s no brand */
+
 .site-nav{
   display: inline-flex;
   gap: 18px;
@@ -58,12 +54,13 @@ body{
   line-height: 1;
   padding: 8px 10px;
   border-radius: 999px;
+  font-size: 0.95rem;
 }
-.site-header .site-nav a{ color: #ffffff; }           /* home (over pink) */
-.site-header--light .site-nav a{ color: var(--text); } /* other pages */
+.site-header .site-nav a{ color: #ffffff; }            /* home (over pink) */
+.site-header--light .site-nav a{ color: var(--text); }  /* content pages */
 
 .site-nav a[aria-current="page"]{
-  background: rgba(0,0,0,0.12);    /* subtle highlight; not pink text */
+  background: rgba(0,0,0,0.12);   /* subtle highlight; never pink text */
 }
 .site-header--light .site-nav a[aria-current="page"]{
   background: rgba(0,0,0,0.06);
@@ -82,14 +79,14 @@ body.home{ background: var(--pink); }
   font-size: clamp(56px, 14vw, 128px);
   font-weight: 900;
   letter-spacing: -0.02em;
-  color: #ffffff;                  /* white text on pink */
+  color: #ffffff;                 /* white text on pink */
   text-align: center;
 }
 
 /* --------- Content pages --------- */
 .page{
   max-width: 860px;
-  margin: 96px auto 48px;          /* leave room for sticky header */
+  margin: 96px auto 48px;         /* room for sticky header */
   padding: 0 20px 32px;
 }
 .page-title{
@@ -132,3 +129,10 @@ body.home{ background: var(--pink); }
 /* --------- Lists & headings --------- */
 h1, h2{ line-height: 1.25; }
 ul{ padding-left: 1.1rem; margin: .5rem 0 1rem; }
+
+/* --------- Responsive tweaks --------- */
+@media (max-width: 480px){
+  .site-nav{ gap: 12px; }
+  .site-nav a{ padding: 8px 8px; font-size: 0.92rem; }
+  .page{ margin: 84px auto 32px; padding-bottom: 24px; }
+}
