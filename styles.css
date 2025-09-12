@@ -5,14 +5,14 @@ img, video { max-width: 100%; height: auto; display: block; }
 
 /* ---------- Design tokens ---------- */
 :root{
-  --bg: #0b0b0c;              /* keep your current background vibe if dark; tweak if needed */
+  --bg: #0b0b0c;
   --text: #e8e8ea;
   --muted: #b7b7bd;
   --card: rgba(255,255,255,0.06);
   --card-border: rgba(255,255,255,0.12);
   --glass: rgba(20,20,22,0.6);
-  --accent: #a78bfa;          /* lavender accent; adjust to match your palette */
-  --accent-2: #22d3ee;        /* cyan accent for subtle details */
+  --accent: #a78bfa;          /* lavender */
+  --accent-2: #22d3ee;        /* cyan */
   --radius: 16px;
   --shadow: 0 10px 30px rgba(0,0,0,0.25);
   --maxw: 1000px;
@@ -53,4 +53,104 @@ a:hover{ text-decoration: underline; }
 .container{
   width: min(100%, var(--maxw));
   margin: 0 auto;
-  padding: 0 var(--spa
+  padding: 0 var(--space);
+}
+
+/* ---------- Glassy, sticky nav ---------- */
+.nav{
+  position: sticky; top: 0; z-index: 1000;
+  backdrop-filter: saturate(120%) blur(10px);
+  background: var(--glass);
+  border-bottom: 1px solid var(--card-border);
+}
+.nav-inner{
+  height: var(--nav-h);
+  display:flex; align-items:center; justify-content:space-between;
+}
+.brand{
+  display:flex; align-items:center; gap:10px;
+  font-weight: 700; letter-spacing: 0.2px;
+}
+.brand .dot{
+  width:10px; height:10px; border-radius:50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow: 0 0 0 3px rgba(167,139,250,0.35);
+}
+.menu{
+  display:flex; align-items:center; gap: 12px; flex-wrap: wrap;
+}
+.menu a{
+  display:inline-flex; align-items:center; gap:8px;
+  padding:10px 14px; border-radius: 999px;
+  background: transparent; border: 1px solid transparent;
+  transition: all .2s ease;
+  color: var(--text); text-decoration: none;
+}
+.menu a:hover{
+  background: var(--card);
+  border-color: var(--card-border);
+  text-decoration: none;
+}
+.menu a.active{
+  background: linear-gradient(135deg, rgba(167,139,250,0.18), rgba(34,211,238,0.14));
+  border-color: var(--card-border);
+}
+
+/* ---------- Section cards ---------- */
+.section{ padding: var(--space-xl) 0; }
+.card{
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: var(--space-lg);
+}
+.card + .card{ margin-top: var(--space-lg); }
+
+.section .heading{
+  font-size: clamp(24px, 4vw, 36px);
+  line-height: 1.2;
+  margin: 0 0 var(--space);
+}
+.lead{ color: var(--muted); font-size: 1.05rem; }
+
+/* ---------- Forms ---------- */
+.form{
+  display:grid; gap: 14px;
+}
+.input, .textarea, .select{
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--card-border);
+  background: rgba(255,255,255,0.04);
+  color: var(--text);
+}
+.textarea{ min-height: 120px; resize: vertical; }
+.input:focus, .textarea:focus, .select:focus{ outline: none; box-shadow: var(--focus); }
+
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:10px;
+  padding: 12px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #041014; font-weight: 700;
+  cursor: pointer; transition: transform .08s ease;
+}
+.btn:active{ transform: translateY(1px); }
+
+/* ---------- Footer ---------- */
+.footer{
+  padding: var(--space-lg) 0 var(--space-xl);
+  color: var(--muted);
+  text-align:center;
+}
+
+/* ---------- Utilities ---------- */
+.stack-sm > * + * { margin-top: 8px; }
+.stack > * + * { margin-top: 12px; }
+.stack-lg > * + * { margin-top: 20px; }
+.center { text-align:center; }
+.mt-xl{ margin-top: var(--space-xl); }
+.hidden{ display:none; }
