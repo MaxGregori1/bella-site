@@ -4,89 +4,52 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Contact • Bella</title>
-  <meta name="description" content="Contact the Bella team." />
-  <meta name="color-scheme" content="light dark" />
-  <meta name="theme-color" content="#a78bfa" />
-  <link rel="icon" href="/favicon.ico" />
+  <meta name="description" content="Contact Bella" />
+  <meta name="theme-color" content="#ff4da6" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
+  <main class="page">
+    <header class="page-header">
+      <a class="brand" href="/">Bella</a>
+      <h1 class="page-title">Contact</h1>
+    </header>
 
-  <!-- Nav -->
-  <header class="nav">
-    <div class="container nav-inner">
-      <div class="brand">
-        <span class="dot" aria-hidden="true"></span>
-        <a href="/" style="color:inherit; text-decoration:none;">Bella</a>
-      </div>
-      <nav class="menu" aria-label="Primary">
-        <a href="/" class="home-link">Home</a>
-        <a href="/contact.html" class="active">Contact</a>
-        <a href="/privacy.html">Privacy</a>
-        <a href="/terms.html">Terms</a>
-      </nav>
-    </div>
-  </header>
+    <section class="card">
+      <p>If you have questions or feedback, send us a message below.</p>
 
-  <main class="container section">
-    <article class="card">
-      <h1 class="heading">Contact</h1>
-      <p class="lead">Have a question about Bella? Send us a note below.</p>
+      <!-- Simple Formspree integration (no JS needed) -->
+      <form class="form" action="https://formspree.io/f/xvgbyboa" method="POST">
+        <div class="field">
+          <label for="name">Name</label>
+          <input class="input" id="name" name="name" type="text" required autocomplete="name" />
+        </div>
 
-      <form class="form" id="contactForm" action="https://formspree.io/f/xvgbyboa" method="POST">
-        <label class="stack-sm">
-          <span>Name</span>
-          <input class="input" type="text" name="name" required>
-        </label>
+        <div class="field">
+          <label for="email">Email</label>
+          <input class="input" id="email" name="email" type="email" required autocomplete="email" />
+        </div>
 
-        <label class="stack-sm">
-          <span>Email</span>
-          <input class="input" type="email" name="email" required>
-        </label>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea class="textarea" id="message" name="message" rows="6" required></textarea>
+        </div>
 
-        <label class="stack-sm">
-          <span>Subject</span>
-          <input class="input" type="text" name="subject">
-        </label>
+        <!-- Optional subject/context helpers -->
+        <input type="hidden" name="form" value="bella-contact" />
 
-        <label class="stack-sm">
-          <span>Message</span>
-          <textarea class="textarea" name="message" required></textarea>
-        </label>
-
-        <input type="hidden" name="source" value="bella-site">
         <button class="btn" type="submit">Send</button>
       </form>
+      <p class="muted small">Submitting will open a simple confirmation page from our form provider.</p>
+    </section>
 
-      <p id="formSuccess" class="hidden stack mt-xl">✅ Thanks! Your message has been sent.</p>
-      <p id="formError" class="hidden stack mt-xl">⚠️ Something went wrong. Please try again in a moment.</p>
-    </article>
+    <footer class="page-footer">
+      <nav class="footer-nav">
+        <a href="/privacy.html">Privacy Policy</a>
+        <span aria-hidden="true">•</span>
+        <a href="/terms.html">Terms &amp; Conditions</a>
+      </nav>
+    </footer>
   </main>
-
-  <footer class="footer">
-    <div class="container">© <span id="y"></span> Bella</div>
-  </footer>
-
-  <script>
-    const form = document.getElementById('contactForm');
-    const ok = document.getElementById('formSuccess');
-    const err = document.getElementById('formError');
-    const year = document.getElementById('y'); year.textContent = new Date().getFullYear();
-
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      ok.classList.add('hidden'); err.classList.add('hidden');
-      try{
-        const fd = new FormData(form);
-        const res = await fetch(form.action, {
-          method:'POST',
-          body: fd,
-          headers: { 'Accept': 'application/json' }
-        });
-        if (res.ok) { form.reset(); ok.classList.remove('hidden'); }
-        else { err.classList.remove('hidden'); }
-      } catch(_e){ err.classList.remove('hidden'); }
-    });
-  </script>
 </body>
 </html>
