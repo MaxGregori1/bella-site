@@ -1,35 +1,94 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Contact Us • Bella</title>
-  <link rel="stylesheet" href="styles.css" />
+  <title>Contact • Bella</title>
+  <meta name="description" content="Contact the Bella team." />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#a78bfa" />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
-  <nav class="site-nav" aria-label="Top navigation">
-    <a href="index.html">Home</a>
-    <a href="contact.html">Contact us</a>
-    <a href="privacy.html">Privacy policy</a>
-    <a href="terms.html">Terms &amp; conditions</a>
-  </nav>
 
-  <main class="container" role="main">
-    <h1 class="page-title">Contact Us</h1>
-    
-<p>Have a question or need help?</p>
-<ul>
-  <li>Email: <a href="mailto:bella.recipeapp@gmail.com">bella.recipeapp@gmail.com</a></li>
-</ul>
-<form action="mailto:bella.recipeapp@gmail.com" method="post" enctype="text/plain" style="margin-top:18px">
-  <label>Name<br><input name="name" required style="width:100%;padding:10px;margin-top:6px"></label><br><br>
-  <label>Email<br><input type="email" name="email" required style="width:100%;padding:10px;margin-top:6px"></label><br><br>
-  <label>Message<br><textarea name="message" rows="6" required style="width:100%;padding:10px;margin-top:6px"></textarea></label><br><br>
-  <button type="submit" style="padding:10px 16px;font-weight:600;border-radius:10px;border:1px solid #e5e7eb;background:#f3f4f6;cursor:pointer">Send</button>
-  <p style="font-size:12px;color:#6b7280;margin-top:8px">Submitting opens your email client (no server needed). Later, you can switch to a hosted form (e.g., Formspree/Netlify).</p>
-</form>
+  <!-- Nav -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <div class="brand">
+        <span class="dot" aria-hidden="true"></span>
+        <a href="/" style="color:inherit; text-decoration:none;">Bella</a>
+      </div>
+      <nav class="menu" aria-label="Primary">
+        <a href="/" class="home-link">Home</a>
+        <a href="/contact.html" class="active">Contact</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/terms.html">Terms</a>
+      </nav>
+    </div>
+  </header>
 
+  <main class="container section">
+    <article class="card">
+      <h1 class="heading">Contact</h1>
+      <p class="lead">Have a question about Bella? Send us a note below.</p>
+
+      <form class="form" id="contactForm" action="https://formspree.io/f/xvgbyboa" method="POST">
+        <label class="stack-sm">
+          <span>Name</span>
+          <input class="input" type="text" name="name" required>
+        </label>
+
+        <label class="stack-sm">
+          <span>Email</span>
+          <input class="input" type="email" name="email" required>
+        </label>
+
+        <label class="stack-sm">
+          <span>Subject</span>
+          <input class="input" type="text" name="subject">
+        </label>
+
+        <label class="stack-sm">
+          <span>Message</span>
+          <textarea class="textarea" name="message" required></textarea>
+        </label>
+
+        <!-- Optional hidden field to help you filter -->
+        <input type="hidden" name="source" value="bella-site">
+
+        <button class="btn" type="submit">Send</button>
+      </form>
+
+      <p id="formSuccess" class="hidden stack mt-xl">✅ Thanks! Your message has been sent.</p>
+      <p id="formError" class="hidden stack mt-xl">⚠️ Something went wrong. Please try again in a moment.</p>
+    </article>
   </main>
-  <footer>© 2025 Bella • <a href="mailto:bella.recipeapp@gmail.com">bella.recipeapp@gmail.com</a></footer>
+
+  <footer class="footer">
+    <div class="container">© <span id="y"></span> Bella</div>
+  </footer>
+
+  <script>
+    const form = document.getElementById('contactForm');
+    const ok = document.getElementById('formSuccess');
+    const err = document.getElementById('formError');
+    const year = document.getElementById('y'); year.textContent = new Date().getFullYear();
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      ok.classList.add('hidden'); err.classList.add('hidden');
+      try{
+        const fd = new FormData(form);
+        const res = await fetch(form.action, {
+          method:'POST',
+          body: fd,
+          headers: { 'Accept': 'application/json' }
+        });
+        if (res.ok) { form.reset(); ok.classList.remove('hidden'); }
+        else { err.classList.remove('hidden'); }
+      } catch(_e){ err.classList.remove('hidden'); }
+    });
+  </script>
 </body>
 </html>
